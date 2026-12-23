@@ -4,9 +4,14 @@ import { M, Q, PHONE, EMAIL } from './markers.mjs';
 export { M, Q, PHONE, EMAIL };
 export { services, related } from './services.mjs';
 
+// Domeni për canonical, hreflang, sitemap dhe Open Graph:
+// SITE_URL (vendoset me dorë) → domeni i prodhimit në Vercel (automatik) → supozimi ynë i pakonfirmuar
+const env = process.env;
+const realDomain = env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + env.VERCEL_PROJECT_PRODUCTION_URL);
+
 export const site = {
-  domain: 'https://balisha.al', // i pakonfirmuar
-  domainConfirmed: false,
+  domain: (realDomain || 'https://balisha.al').replace(/\/+$/, ''),
+  domainConfirmed: Boolean(realDomain),
   name: { sq: 'Studio Legale BALISHA', en: 'Studio Legale BALISHA' },
   short: 'BALISHA',
   tagline: { sq: 'Law Firm', en: 'Law Firm' },
@@ -16,7 +21,7 @@ export const site = {
   phone: { display: '+355 68 20 06 260', tel: '+355682006260' },
   email: M('email-i i studios', 'studio email'),
   hours: M('Orari i punës', 'Opening hours'),
-  year: '2026',
+  year: String(new Date().getFullYear()),
   experienceYears: 20,
   updated: M('data e përditësimit', 'last updated date'),
 };
@@ -80,18 +85,18 @@ export const t = {
     related: { sq: 'Shërbime të lidhura', en: 'Related services' },
     sideTitle: { sq: 'Flisni me një ekspert ligjor', en: 'Talk to a legal expert' },
     sideText: {
-      sq: 'Ne do t’ju japim alternativat më të mira dhe ju do të zgjidhni më të favorshmen për ju.',
-      en: 'We will give you the best alternatives, and you will choose the one that suits you best.',
+      sq: 'Ju shpjegojmë mundësitë që keni dhe çfarë përfshin secila prej tyre.',
+      en: 'We explain your options and what each one involves.',
     },
   },
 };
 
 // Teksti i CTA-së: fjali nga burimi i klientit
 export const cta = {
-  title: { sq: 'Mos hezitoni të na kontaktoni', en: 'Do not hesitate to contact us' },
+  title: { sq: 'Flisni me studion', en: 'Contact the firm' },
   text: {
-    sq: 'Takimi me ekspertët financiarë dhe ligjorë do të shënojë fundin e stresit dhe të problemeve që keni me detyrimet financiare.',
-    en: 'Meeting our financial and legal experts will mark the end of the stress and problems you have with your financial obligations.',
+    sq: 'Na tregoni shkurt çfarë ka ndodhur. Nëse keni marrë një njoftim, na thoni kur e morët dhe çfarë afati përmendet në të.',
+    en: 'Tell us briefly what happened. If you received a notice, include the date you received it and any deadline it mentions.',
   },
 };
 
@@ -116,15 +121,17 @@ export const experts = {
 
 export const home = {
   eyebrow: { sq: 'Studio Legale BALISHA · Law Firm', en: 'Studio Legale BALISHA · Law Firm' },
-  // Titull përmbledhës i shërbimeve reale — për miratim nga klienti
+  // Titulli në Google (≤ 60–65 shenja)
+  seoTitle: { sq: 'Borxhe, kredi, falimentim, sigurime', en: 'Debt, loans, bankruptcy, insurance' },
+  // Titull përmbledhës i shërbimeve reale: për miratim nga klienti
   title: { sq: 'Zgjidhje ligjore për borxhin, kreditë, falimentin dhe sigurimet.', en: 'Legal solutions for debt, loans, bankruptcy and insurance.' },
   lead: {
     sq: 'Studio Legale BALISHA është e përgatitur për t’ju ndihmuar të merrni nën kontroll problemet e borxhit dhe për të mbajtur pasuritë tuaja.',
     en: 'Studio Legale BALISHA is ready to help you take control of your debt problems and keep your assets.',
   },
   meta: {
-    sq: 'Studio Legale BALISHA: ekzekutimi i kolateralit, zgjidhje borxhi për individë dhe biznese, ristrukturim kredie, statusi i kredisë, falimenti, shoqëri tregtare dhe sigurime.',
-    en: 'Studio Legale BALISHA: collateral enforcement, debt solutions for individuals and businesses, loan restructuring, credit status, bankruptcy, companies and insurance.',
+    sq: 'Këshillim dhe përfaqësim ligjor për individë dhe biznese: kolateral, borxhe, ristrukturim kredie, falimentim, shoqëri tregtare dhe sigurime. Tel. +355 68 20 06 260.',
+    en: 'Legal advice and representation for individuals and businesses: collateral, debt, loan restructuring, bankruptcy, companies, insurance. Tel. +355 68 20 06 260.',
   },
   servicesEyebrow: { sq: 'Shërbimet', en: 'Services' },
   servicesTitle: { sq: 'Si ju ndihmojmë', en: 'How we can help' },
@@ -142,8 +149,8 @@ export const home = {
 export const servicesHub = {
   title: { sq: 'Shërbimet', en: 'Services' },
   lead: {
-    sq: 'Nga ndalimi i ekzekutimit të kolateralit deri te falimenti dhe sigurimet. Ne do t’ju japim alternativat më të mira dhe ju do të zgjidhni më të favorshmen për ju.',
-    en: 'From stopping collateral enforcement to bankruptcy and insurance. We will give you the best alternatives, and you will choose the one that suits you best.',
+    sq: 'Zgjidhni çështjen që ju intereson për të parë si mund t’ju ndihmojmë dhe cilat dokumente të merrni në takim.',
+    en: 'Choose a service to see how we can help and which documents to bring to your meeting.',
   },
   meta: {
     sq: 'Shërbimet e Studio Legale BALISHA për individë dhe biznese: kolateral, borxhe, ristrukturim kredie, statusi i kredisë, falimenti, shoqëri tregtare, sigurime.',
@@ -154,24 +161,30 @@ export const servicesHub = {
 export const teamPage = {
   title: { sq: 'Ekipi', en: 'Team' },
   lead: {
-    sq: 'Ekspertët tanë janë nga më të ndryshmit, duke filluar nga ata ligjorë, financiarë, kontabilistë, vlerësues, zgjidhje borxhesh, administratorë falimenti etj.',
-    en: 'Our experts come from many disciplines: legal, financial, accounting, valuation, debt resolution, bankruptcy administration and more.',
+    sq: 'Për çështjet që kërkojnë edhe vlerësim financiar, juristët e studios punojnë me ekspertë të financës, kontabilistë dhe vlerësues.',
+    en: 'When a matter also calls for a financial assessment, the firm’s lawyers work with financial specialists, accountants and valuers.',
   },
   meta: {
-    sq: 'Ekipi i Studio Legale BALISHA: ekspertë ligjorë, financiarë, kontabilistë, vlerësues dhe administratorë falimenti.',
-    en: 'The Studio Legale BALISHA team: legal, financial, accounting, valuation and bankruptcy administration experts.',
+    sq: 'Av. Gëzim Balisha dhe ekipi i Studio Legale BALISHA. Ekspertë ligjorë, financiarë, kontabilistë, vlerësues dhe administratorë falimenti.',
+    en: 'Gëzim Balisha and the Studio Legale BALISHA team. Legal, financial, accounting, valuation and bankruptcy administration experts.',
   },
   peopleTitle: { sq: 'Njerëzit', en: 'People' },
   profilesTitle: { sq: 'Profilet e ekspertëve', en: 'Expert profiles' },
   focusTitle: { sq: 'Fushat ku fokusohen', en: 'Areas of focus' },
 };
 
-// Ekipi: asnjë person real ende — vend-mbajtës deri sa klienti të dërgojë të dhënat
-export const team = [
-  { name: M('Emër Mbiemër', 'Full name'), role: M('Roli', 'Role'), area: M('Fusha', 'Field') },
-  { name: M('Emër Mbiemër', 'Full name'), role: M('Roli', 'Role'), area: M('Fusha', 'Field') },
-  { name: M('Emër Mbiemër', 'Full name'), role: M('Roli', 'Role'), area: M('Fusha', 'Field') },
-  { name: M('Emër Mbiemër', 'Full name'), role: M('Roli', 'Role'), area: M('Fusha', 'Field') },
+export const lawyer = {
+  name: 'Gëzim Balisha',
+  license: '1803',
+  university: { sq: 'Universiteti i Tiranës', en: 'University of Tirana' },
+  graduation: { sq: '8 korrik 2000', en: '8 July 2000' },
+  admission: { sq: '31 maj 2003', en: '31 May 2003' },
+};
+
+// Emrat, numrat dhe datat janë lexuar nga vetë certifikatat
+export const certificateList = [
+  { name: 'Gëzim Balisha', number: '1803', date: '31.05.2003', w: 1280, h: 960 },
+  { name: 'Jutbina Selimi', number: '9916', date: '27.04.2018', w: 1280, h: 905 },
 ];
 
 export const aboutPage = {
@@ -187,14 +200,14 @@ export const aboutPage = {
   approachTitle: { sq: 'Si punojmë', en: 'How we work' },
   approach: {
     sq: [
-      'Ne do t’ju japim alternativat më të mira dhe ju do të zgjidhni më të favorshmen për ju.',
-      'Ekspertët tanë, bazuar në informacionet, do të analizojnë pozicionin tuaj financiar dhe më pas do t’ju rekomandojnë një strategji sa më të favorshme.',
-      'Krenohemi që me eksperiencën dhe profesionalizmin tonë veprojmë në mënyrë efikase dhe të përkryer, ku në konkluzion u kursejmë kohë dhe para klientëve tanë.',
+      'Ju shpjegojmë mundësitë që keni dhe çfarë përfshin secila prej tyre.',
+      'Shqyrtojmë të ardhurat dhe detyrimet tuaja përpara se t’ju propozojmë një plan.',
+      'Diskutojmë me ju kohën dhe kostot që kërkon secila zgjidhje.',
     ],
     en: [
-      'We will give you the best alternatives, and you will choose the one that suits you best.',
-      'Based on the information, our experts will analyse your financial position and then recommend the most favourable strategy.',
-      'We are proud that, with our experience and professionalism, we work efficiently and thoroughly, ultimately saving our clients time and money.',
+      'We explain your options and what each one involves.',
+      'We review your income and debts before recommending a plan.',
+      'We discuss the time and costs involved in each option.',
     ],
   },
   representTitle: { sq: 'Kë përfaqësojmë', en: 'Who we represent' },
@@ -237,7 +250,7 @@ export const contactPage = {
   mapPending: { sq: 'Harta shfaqet sapo të kemi adresën e zyrës.', en: 'The map will appear once we have the office address.' },
 };
 
-// Faqet ligjore — DRAFT për rishikim nga studioja (asnjë fakt i shpikur; ato që mungojnë janë M)
+// Faqet ligjore: DRAFT për rishikim nga studioja (asnjë fakt i shpikur; ato që mungojnë janë M)
 export const legal = {
   privacy: {
     title: { sq: 'Politika e privatësisë', en: 'Privacy policy' },
@@ -253,8 +266,8 @@ export const legal = {
       {
         h: { sq: 'Të dhënat që mbledhim', en: 'Data we collect' },
         body: {
-          sq: ['Vetëm të dhënat që na dërgoni vetë: përmes formularit të kontaktit (emri, telefoni, email-i, shërbimi që ju intereson dhe përshkrimi i rastit), ose kur na telefononi apo na shkruani.'],
-          en: ['Only the data you send us yourself: through the contact form (name, phone, email, the service you are interested in and a description of your case), or when you call or write to us.'],
+          sq: ['Vetëm të dhënat që na jepni vetë kur na telefononi ose na shkruani. Formulari i kontaktit përgatit një draft në shfletuesin tuaj: teksti nuk na dërgohet dhe nuk ruhet në faqe.'],
+          en: ['Only the data you give us yourself when you call or write to us. The contact form prepares a draft in your browser: the text is not sent to us or stored on the website.'],
         },
       },
       {
@@ -327,8 +340,8 @@ export const legal = {
       {
         h: { sq: 'Informacion i përgjithshëm', en: 'General information' },
         body: {
-          sq: ['Përmbajtja e kësaj faqeje ka qëllim informues dhe nuk përbën këshillë ligjore për një rast konkret. Marrëdhënia avokat–klient krijohet vetëm me marrëveshje të veçantë.'],
-          en: ['The content of this website is for information only and does not constitute legal advice on any specific case. A lawyer–client relationship is created only by a separate agreement.'],
+          sq: ['Përmbajtja e kësaj faqeje ka qëllim informues dhe nuk përbën këshillë ligjore për një rast konkret. Marrëdhënia avokat-klient krijohet vetëm me marrëveshje të veçantë.'],
+          en: ['The content of this website is for information only and does not constitute legal advice on any specific case. A lawyer-client relationship is created only by a separate agreement.'],
         },
       },
       {

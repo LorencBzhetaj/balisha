@@ -5,7 +5,7 @@ Ndërtuar sipas *Blueprint-it të faqeve web* (v1). Faza aktuale: **faqja e plot
 ## Si punohet
 
 ```
-npm run build        # staging → dist/ (vend-mbajtës dhe pyetje të dukshme, noindex, robots Disallow)
+npm run build        # staging → dist/ (vend-mbajtës dhe pyetje të dukshme, noindex)
 npm run serve        # http://localhost:4321/
 npm run build:prod   # refuzon sa kohë ka të dhëna që mungojnë ose pyetje pa përgjigje
 ```
@@ -18,9 +18,9 @@ npm run build:prod   # refuzon sa kohë ka të dhëna që mungojnë ose pyetje p
 | `build.mjs` | shabllonet + kontrolli i lidhjeve, ID-ve, H1, të dhënave që mungojnë |
 | `src/assets/` | CSS (token-at e blueprint-it, `.ls-*`), JS, ikonat |
 
-**Vercel:** `vercel.json` ndërton me `node build.mjs` → `dist/` (pa varësi npm). Build-i në Vercel është **staging**: `noindex` + `robots.txt Disallow`, vend-mbajtësit të dukshëm. Për publikim real, kur s'mungon më asgjë: ndrysho `buildCommand` në `node build.mjs --prod`.
+**Vercel:** `vercel.json` ndërton me `node build.mjs` → `dist/` (pa varësi npm). Build-i në Vercel është **staging**: `noindex` në çdo faqe (robots.txt lejon leximin, që Google ta shohë noindex-in), vend-mbajtësit të dukshëm. Për publikim real, kur s'mungon më asgjë: ndrysho `buildCommand` në `node build.mjs --prod`.
 
-Kur klienti përgjigjet: zëvendëso `M('…')` me vlerën, ose `Q('…')` me tekstin përfundimtar. Faqet ligjore aprovohen me `approved: true`, domeni me `domainConfirmed: true`.
+Kur klienti përgjigjet: zëvendëso `M('…')` me vlerën, ose `Q('…')` me tekstin përfundimtar. Faqet ligjore aprovohen me `approved: true`, domeni merret vetë nga Vercel (domeni i prodhimit) ose nga variabla `SITE_URL`.
 
 ## Faqet (33)
 
@@ -77,10 +77,19 @@ Kur klienti përgjigjet: zëvendëso `M('…')` me vlerën, ose `Q('…')` me te
 - [ ] Email-i i studios (dhe ku dërgohen kërkesat e formularit)
 - [ ] Adresa e zyrës (aktivizon hartën) dhe orari i punës
 - [ ] Emri ligjor i regjistruar dhe NIPT
-- [ ] Ekipi: emrat, rolet, fushat, fotot
+- [x] Profili i Gëzim Balishës dhe certifikatat
+- [ ] Anëtarët e tjerë të ekipit dhe fotografitë profesionale
 - [ ] Afati i ruajtjes së të dhënave (Privatësia) dhe data e përditësimit
-- [ ] Logoja reale (tani ikonë peshore + "BALISHA")
+- [x] Shenja e studios dhe favicon në SVG
 - [ ] Fotot (hero, ekipi) → WebP 480–1600 me srcset
+
+## Auditi para publikimit (2026-12-22)
+
+- **Imazhet:** origjinalet janë në `src/originals/` (nuk publikohen). Faqja përdor WebP 480/800/1280 me `srcset`; hero ka version të veçantë për celular.
+- **Cache:** çdo asset ka `?v=hash`, ndaj `/assets/` ruhet 1 vit pa rrezik versioni të vjetër.
+- **Siguria:** CSP pa skripte të jashtme ose inline, Permissions-Policy, COOP, X-Frame-Options (`vercel.json`). Çdo shërbim i jashtëm (analitikë, hartë, formular) duhet lejuar te CSP. `serve.mjs` përdor të njëjtat header-a.
+- **SEO:** og:image, Twitter card, ikona Apple/ICO, Person në JSON-LD, sitemap me hreflang, tituj dhe përshkrime më të shkurtra.
+- **Licenca 9916** i përket Av. Jutbina Selimi, jo Gëzim Balishës: tani çdo certifikatë ka emrin e vet. Duhet konfirmuar emri, roli dhe pëlqimi për publikim.
 
 ## Vendime teknike
 

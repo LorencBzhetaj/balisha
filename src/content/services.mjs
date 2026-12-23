@@ -1,4 +1,4 @@
-// Shërbimet e Studio Legale BALISHA — teksti i plotë i klientit (SQ), me drejtshkrim të korrigjuar.
+// Shërbimet e Studio Legale BALISHA: teksti i plotë i klientit (SQ), me drejtshkrim të korrigjuar.
 // EN = përkthimi ynë, për rishikim nga klienti.
 // Blloqet: string|array → paragraf · {h} → nëntitull · {ul} → listë · {ol, type} → listë e numëruar
 import { Q, PHONE, EMAIL } from './markers.mjs';
@@ -65,7 +65,7 @@ export const services = [
         'Nëse individi përballet me një ose disa nga këto probleme, kuptohet që pozicionimi i tij në jetë bëhet tepër i vështirë. Apelojmë të mos hezitoni, por të bashkëpunoni me ne.',
         'Menjëherë do të angazhohemi për lehtësimin e borxhit që u përshtatet qëllimeve tuaja legale, në rrjedhojë të vlerësimit të situatës suaj financiare. Hapi i parë është gjetja e mundësive, e modaliteteve praktike dhe ligjore për të ristrukturuar borxhin. Kohëzgjatja e ristrukturimit mund të jetë në varësi të mundësive tuaja për të likuiduar detyrimet.',
         'Nëpërmjet procedurës ligjore do të bëjmë të mundur që disa nga detyrimet të shkarkohen, që do të thotë të mos paguhen. Të gjitha këto do të bëjnë që ju të ndiheni të qetë dhe jo të stresuar, çka do të thotë një fillim i ri për ju.',
-        ['Mos hezitoni të na kontaktoni: ', PHONE, '. Takimi me ekspertët financiarë dhe ligjorë do të shënojë fundin e stresit dhe të problemeve që keni me detyrimet financiare.'],
+        ['Flisni me studion: ', PHONE, '. Na tregoni shkurt çfarë ka ndodhur. Nëse keni marrë një njoftim, na thoni kur e morët dhe çfarë afati përmendet në të.'],
       ],
       en: [
         'At some point in life, anyone can find themselves facing everyday questions like these:',
@@ -84,7 +84,7 @@ export const services = [
         'When a person faces one or more of these problems, their situation in life clearly becomes very difficult. We urge you not to hesitate, but to work with us.',
         'We will immediately work on debt relief that fits your legal goals, based on an assessment of your financial situation. The first step is to find the possibilities, and the practical and legal arrangements, to restructure the debt. How long the restructuring takes may depend on your ability to pay off the obligations.',
         'Through legal procedure we will make it possible for some of the obligations to be discharged, meaning they do not have to be paid. All of this will let you feel calm rather than stressed: a fresh start for you.',
-        ['Do not hesitate to contact us: ', PHONE, '. Meeting our financial and legal experts will mark the end of the stress and problems you have with your financial obligations.'],
+        ['Contact the firm: ', PHONE, '. Tell us briefly what happened. If you received a notice, include the date you received it and any deadline it mentions.'],
       ],
     },
   },
@@ -200,7 +200,7 @@ export const services = [
     },
     body: {
       sq: [
-        ['Studio Legale „BALISHA” me të drejtë vlerësohet si një ndër subjektet më të specializuara në këtë fushë. Për rastet deri në 90 ditë vonesë në pagesën e kësteve, ', Q('ndërhyrja ka qenë përherë e suksesshme', 'our intervention has always been successful', 'Pretendim absolut suksesi — a mund ta mbështesë studioja dhe a lejohet në reklamimin e shërbimeve ligjore?'), '.'],
+        ['Studio Legale „BALISHA” me të drejtë vlerësohet si një ndër subjektet më të specializuara në këtë fushë. Për rastet deri në 90 ditë vonesë në pagesën e kësteve, ', Q('ndërhyrja ka qenë përherë e suksesshme', 'our intervention has always been successful', 'Pretendim absolut suksesi: a mund ta mbështesë studioja dhe a lejohet në reklamimin e shërbimeve ligjore?'), '.'],
         'Statusi i kredisë është shumë i rëndësishëm, pasi në jetën tuaj të përditshme nga ky status varet çdo aplikim për financim shtesë që ju mund të bëni për kredi, overdraft apo kartë krediti. Rregullimi i statusit ka të bëjë me vlerësimin maksimal që ne i japim çdo të dhëne të hedhur nga institucionet financiare në emrin tuaj.',
         'Rregullimi i statusit të kredisë ka të bëjë me të qenit i sigurt se subjektet financiare kanë raportuar në mënyrë të drejtë të dhënat tuaja. Vlen shumë fakti që raporti i statusit tuaj të jetë sa më efektiv, në mënyrë që të mund të prodhojë rezultatin më të mirë të mundshëm të kreditit.',
         'Ne shqyrtojmë raportin tuaj të kreditit, shohim cila është problematika dhe si mund të rregullohet. Ne kemi të drejtë të kundërshtojmë çdo element të diskutueshëm në raportin tuaj të kreditit dhe adresojmë gjërat që besojmë se mund të ndihmojnë në rritjen e rezultatit tuaj të kreditit. Ne heqim çdo shënim të ardhur si pasojë e ngatërresave që mund të jenë bërë me të dhënat në statusin tuaj.',
@@ -208,8 +208,8 @@ export const services = [
         ['Na jepni besimin që ', CS('Capital Solution', 'Capital Solution'), ' t’i bëjë të gjitha këto shpejt dhe lehtë.'],
       ],
       en: [
-        ['Studio Legale “BALISHA” is rightly regarded as one of the most specialised firms in this field. For cases of up to 90 days’ delay in paying instalments, ', Q('ndërhyrja ka qenë përherë e suksesshme', 'our intervention has always been successful', 'Absolute success claim — can the studio support it, and is it allowed in advertising legal services?'), '.'],
-        'Your credit status matters a great deal, because in everyday life every application for additional financing — a loan, an overdraft or a credit card — depends on it. Correcting your status means giving the closest scrutiny to every piece of data that financial institutions have entered in your name.',
+        ['Studio Legale “BALISHA” is rightly regarded as one of the most specialised firms in this field. For cases of up to 90 days’ delay in paying instalments, ', Q('ndërhyrja ka qenë përherë e suksesshme', 'our intervention has always been successful', 'Absolute success claim: can the studio support it, and is it allowed in advertising legal services?'), '.'],
+        'Your credit status matters a great deal, because in everyday life every application for additional financing (a loan, an overdraft or a credit card) depends on it. Correcting your status means giving the closest scrutiny to every piece of data that financial institutions have entered in your name.',
         'Correcting your credit status means making sure that financial institutions have reported your data correctly. It is very important that your status report is as accurate as possible, so that it produces the best possible credit score.',
         'We review your credit report, identify the problem and how it can be fixed. We have the right to dispute any questionable item in your credit report, and we address the things we believe can help raise your credit score. We remove any entry resulting from mix-ups that may have occurred with the data in your record.',
         'We help you look into your credit status score, learn how reporting works and which entries in your report affect the score most, and seek legal information on your relationship with your financial institution.',
@@ -234,7 +234,7 @@ export const services = [
         'Falimenti është një kompleksitet procedurash financiare-kontabël, dhe në rrjedhojë nëpërmjet procesit ligjor personi ose biznesi përfshihet për të rregulluar detyrimet e prapambetura. Kryesore është se shumica e individëve apo bizneseve nga falimenti humbasin vetëm borxhin.',
         'Angazhimi në falimentin, në shumicën e rasteve, fillon nga vetë „debitori” dhe shumë pak (5%) e proceseve nga kreditori. Nëpërmjet kërkesës për një nga procedurat e falimentit, individi ose biznesi lirohet nga detyrimi, duke u ofruar njëkohësisht kreditorëve një opsion për shlyerjen e detyrimit. Menjëherë me fillimin e procedurës ndalojnë të gjitha paditë civile të ngritura kundrejt debitorit. Asetet marrin mbrojtje nga procedura dhe bëhen të pamundura për ekzekutim.',
         'Aplikimi për një procedurë në sistemin e falimentit nuk është një dështim. Është një mjet unik i planifikimit financiar që mund të ndryshojë jetën tuaj.',
-        [Q('Ju garantojmë', 'We guarantee', 'Garanci rezultati — a e mban studioja këtë formulim? Rregullat e etikës së avokatisë zakonisht e ndalojnë garantimin e rezultatit.'), ' se në përfundim të procedurës mund të mbeteni pa borxhe. Pra, nuk ka më thirrje, nuk ka më padi. Por kjo situatë mbi të gjitha të krijon mundësi të reja.'],
+        [Q('Ju garantojmë', 'We guarantee', 'Garanci rezultati: a e mban studioja këtë formulim? Rregullat e etikës së avokatisë zakonisht e ndalojnë garantimin e rezultatit.'), ' se në përfundim të procedurës mund të mbeteni pa borxhe. Pra, nuk ka më thirrje, nuk ka më padi. Por kjo situatë mbi të gjitha të krijon mundësi të reja.'],
         'Kur mendoni për fjalën „faliment”, vërtet të krijon një ndjesi ankthi, frike dhe pesimizmi. „Faliment” nuk do të thotë të heqësh dorë, por bëhet fjalë për një angazhim të ri, për të ndërtuar gjendjen financiare nga e para. Gjatë eksperiencës ndër vite, kemi parë klient pas klienti se si një falimentim i mirëpërpunuar mund ta përmirësojë në mënyrë të shkëlqyer jetën e njerëzve.',
         'Pranë Studio „BALISHA” do t’ju udhëzojmë në mënyrë efikase përmes procedurave të mëposhtme në paraqitjen e falimentit, pasi procedurat për një sistem falimenti janë të ndryshme:',
         {
@@ -252,7 +252,7 @@ export const services = [
         'Bankruptcy is a complex set of financial and accounting procedures through which, by legal process, a person or business sets about settling outstanding debts. The key point is that most individuals and businesses lose only the debt through bankruptcy.',
         'In most cases bankruptcy is initiated by the “debtor” themselves; very few proceedings (5%) are started by the creditor. By applying for one of the bankruptcy procedures, the individual or business is released from the obligation, while creditors are offered an option for repayment. As soon as the procedure begins, all civil lawsuits against the debtor stop. The assets are protected by the procedure and cannot be enforced against.',
         'Applying for a procedure within the bankruptcy system is not a failure. It is a unique financial planning tool that can change your life.',
-        [Q('Ju garantojmë', 'We guarantee', 'Result guarantee — does the studio keep this wording? Legal ethics rules usually prohibit guaranteeing outcomes.'), ' that at the end of the procedure you may be left free of debt. No more calls, no more lawsuits. Above all, this situation creates new opportunities.'],
+        [Q('Ju garantojmë', 'We guarantee', 'Result guarantee: does the studio keep this wording? Legal ethics rules usually prohibit guaranteeing outcomes.'), ' that at the end of the procedure you may be left free of debt. No more calls, no more lawsuits. Above all, this situation creates new opportunities.'],
         'When you think of the word “bankruptcy”, it really does bring a feeling of anxiety, fear and pessimism. But “bankruptcy” does not mean giving up: it is a new commitment, to rebuild your finances from scratch. Over the years we have seen, client after client, how a well-prepared bankruptcy can improve people’s lives remarkably.',
         'At Studio “BALISHA” we will guide you efficiently through the following procedures when filing for bankruptcy, as the procedures within the bankruptcy system differ:',
         {
@@ -285,10 +285,10 @@ export const services = [
         'Studio Legale „BALISHA” është subjekt me veprimtari të gjerë pranë shoqërive tregtare:',
         {
           ul: [
-            'në fushën financiare — bashkëthemelues dhe menaxhim (shoqëria Capital Invest sha / institucion financiar mikrokredie – sot MiA Finance)',
-            'në tregun e stock exchange — themelues dhe administrator (Capital Pay shpk)',
-            'në tregun e sigurimeve — bashkëthemelues dhe menaxhim i shoqërisë SiCred sha (shoqëri sigurimi jete)',
-            'në tregun e pensioneve private — bashkëthemelues dhe menaxhim (shoqëria Capital Pension sha – sot SIGAL Pension sha)',
+            'në fushën financiare: bashkëthemelues dhe menaxhim (shoqëria Capital Invest sha / institucion financiar mikrokredie, sot MiA Finance)',
+            'në tregun e stock exchange: themelues dhe administrator (Capital Pay shpk)',
+            'në tregun e sigurimeve: bashkëthemelues dhe menaxhim i shoqërisë SiCred sha (shoqëri sigurimi jete)',
+            'në tregun e pensioneve private: bashkëthemelues dhe menaxhim (shoqëria Capital Pension sha, sot SIGAL Pension sha)',
           ],
         },
         [CS('Shoqëria Capital Solution', 'Capital Solution'), ' ka përfaqësuar në çështjet ligjore, në ndërmjetësim etj. kompani të vogla, të mesme dhe të mëdha, me kapital privat dhe ato publike. Këto shërbime përfshijnë bashkimet dhe blerjet tradicionale të korporatave, financimin e kapitalit, financimin e borxhit, strukturën menaxhuese, rregullat dhe pajtueshmërinë e letrave me vlerë.'],
@@ -304,7 +304,7 @@ export const services = [
           ],
         },
         'Specialistët tanë angazhohen si këshilltarë të jashtëm për kompanitë publike dhe private, me kapital të vogël, të mesëm dhe të madh.',
-        ['Me një eksperiencë 20-vjeçare, kemi një përvojë të vlefshme për të përfaqësuar ', Q('kompani private', 'private companies', 'Në origjinal: "per te perfaqesuar përfaqësuar private" — supozuam "kompani private". A është e saktë?'), ' që nga krijimi deri në shitjen e tyre.'],
+        ['Me një eksperiencë 20-vjeçare, kemi një përvojë të vlefshme për të përfaqësuar ', Q('kompani private', 'private companies', 'Në origjinal: "per te perfaqesuar përfaqësuar private": supozuam "kompani private". A është e saktë?'), ' që nga krijimi deri në shitjen e tyre.'],
         'Ekspertët tanë janë nga më të ndryshmit, duke filluar nga ata ligjorë, financiarë, kontabilistë, vlerësues, zgjidhje borxhesh, administratorë falimenti etj. Ata janë të fokusuar në çështjet tregtare, pronësinë intelektuale, licencimin, pasuritë e paluajtshme, ligjin e punës, ligjin e falimentit, atë doganor dhe një sërë fushash të tjera të specializuara të praktikës.',
         'Krenohemi që me eksperiencën dhe profesionalizmin tonë veprojmë në mënyrë efikase dhe të përkryer, ku në konkluzion u kursejmë kohë dhe para klientëve tanë.',
         ['Mos hezitoni, telefononi në nr. ', PHONE, ' ose dërgoni email në ', EMAIL, '.'],
@@ -313,10 +313,10 @@ export const services = [
         'Studio Legale “BALISHA” has broad experience working with commercial companies:',
         {
           ul: [
-            'in the financial sector — co-founder and management (Capital Invest sha, a microcredit financial institution – today MiA Finance)',
-            'in the stock exchange market — founder and administrator (Capital Pay shpk)',
-            'in the insurance market — co-founder and management of SiCred sha (a life insurance company)',
-            'in the private pensions market — co-founder and management (Capital Pension sha – today SIGAL Pension sha)',
+            'in the financial sector: co-founder and management (Capital Invest sha, a microcredit financial institution, today MiA Finance)',
+            'in the stock exchange market: founder and administrator (Capital Pay shpk)',
+            'in the insurance market: co-founder and management of SiCred sha (a life insurance company)',
+            'in the private pensions market: co-founder and management (Capital Pension sha, today SIGAL Pension sha)',
           ],
         },
         [CS('Shoqëria Capital Solution', 'Capital Solution'), ' has represented small, medium and large companies, both privately held and public, in legal matters, mediation and more. These services include traditional corporate mergers and acquisitions, equity financing, debt financing, management structure, and securities regulation and compliance.'],
@@ -332,7 +332,7 @@ export const services = [
           ],
         },
         'Our specialists act as external advisers to public and private companies of small, medium and large capital.',
-        ['With 20 years of experience, we have valuable expertise in representing ', Q('kompani private', 'private companies', 'Original reads "per te perfaqesuar përfaqësuar private" — we assumed "private companies". Is that right?'), ' from their creation to their sale.'],
+        ['With 20 years of experience, we have valuable expertise in representing ', Q('kompani private', 'private companies', 'Original reads "per te perfaqesuar përfaqësuar private": we assumed "private companies". Is that right?'), ' from their creation to their sale.'],
         'Our experts come from many disciplines: legal, financial, accounting, valuation, debt resolution, bankruptcy administration and more. They focus on commercial matters, intellectual property, licensing, real estate, employment law, bankruptcy law, customs law and a range of other specialised practice areas.',
         'We are proud that, with our experience and professionalism, we work efficiently and thoroughly, ultimately saving our clients time and money.',
         ['Do not hesitate: call ', PHONE, ' or email ', EMAIL, '.'],
@@ -366,7 +366,7 @@ export const services = [
           ],
         },
         'Dhe më shumë.',
-        { h: ['Kush ka nevojë për Studio Legale BALISHA – ', Q('Avokati më i mirë në sigurime', 'The best insurance lawyer', 'Superlativ ("më i miri") — a e mban studioja këtë titull?')] },
+        { h: ['Kush ka nevojë për Studio Legale BALISHA: ', Q('Avokati më i mirë në sigurime', 'The best insurance lawyer', 'Superlativ ("më i miri"): a e mban studioja këtë titull?')] },
         'Kompanitë e sigurimeve në të gjithë botën, në rastin e ngjarjes së sigurimit, angazhohen për të ofruar gjithnjë më pak, gjithnjë më lirë, për të shtyrë afatet e pagesave etj. Marrja e mbulimit adekuat të sigurimit nuk është gjithmonë një proces i drejtpërdrejtë. Këto raste janë të komplikuara. Studio Legale BALISHA do t’ju ndihmojë të kuptoni opsionet dhe rreziqet tuaja ligjore.',
         'Ndërsa kemi të bëjmë me raste unike, mund t’ju duhet një avokat sigurimi, p.sh. për:',
         {
@@ -393,7 +393,7 @@ export const services = [
           ],
         },
         'And more.',
-        { h: ['Who needs Studio Legale BALISHA – ', Q('Avokati më i mirë në sigurime', 'The best insurance lawyer', 'Superlative ("the best") — does the studio keep this title?')] },
+        { h: ['Who needs Studio Legale BALISHA: ', Q('Avokati më i mirë në sigurime', 'The best insurance lawyer', 'Superlative ("the best"): does the studio keep this title?')] },
         'Insurance companies all over the world, when an insured event occurs, try to offer ever less, ever cheaper, to postpone payment deadlines and so on. Getting adequate insurance cover is not always a straightforward process. These cases are complicated. Studio Legale BALISHA will help you understand your legal options and risks.',
         'As every case is unique, you may need an insurance lawyer, for example for:',
         {
